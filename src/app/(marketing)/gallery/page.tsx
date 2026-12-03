@@ -1,0 +1,6 @@
+import { CTA, SiteFooter, SiteHeader, WhatsAppButton } from "@/features/farm/components";
+import { image } from "@/features/farm/data";
+import { PageHero } from "@/features/farm/page-helpers";
+export const metadata = { title: "Gallery", description: "Illustrative rabbit farming imagery and future farm gallery." };
+const gallery=[image.hero,image.rabbit,image.rabbitClose,image.rabbit,image.hero,image.rabbitClose];
+export default function GalleryPage(){return <><SiteHeader/><main><PageHero eyebrow="Farm gallery" title="A space for the farm’s story in images." copy="These images are illustrative placeholders. Replace them with authentic Kola Rabbit Farm photography to give customers a direct view of the farm, rabbits and care practices."/><section className="section"><div className="container grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5">{gallery.map((src,i)=><img key={`${src}-${i}`} src={src} alt={`Illustrative rabbit farm gallery image ${i+1}`} className={`w-full rounded-2xl object-cover ${i===0?"col-span-2 h-72 md:h-100":"h-45 md:h-70"}`}/>)}</div><p className="container mt-5 text-center text-xs text-slate-500">Illustrative stock photography; not represented as Kola Rabbit Farm photography.</p></section><CTA title="Want to learn more about the farm?"/></main><SiteFooter/><WhatsAppButton/></>}
